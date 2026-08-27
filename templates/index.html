@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>UPI Fraud Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <!-- ================= NAVBAR ================= -->
+
+        <nav class="navbar">
+
+            <div class="logo-section">
+
+                <img src="{{ url_for('static', filename='images/shield.png') }}">
+
+                <div class="logo-text">
+
+                    <h2>UPI FRAUD DETECTION SYSTEM</h2>
+
+
+                </div>
+
+            </div>
+
+            <ul class="nav-links">
+
+                <li class="active">About</li>
+                <li>How It Works</li>
+                <li>Features</li>
+                <li>Statistics</li>
+                <li>Contact</li>
+
+            </ul>
+
+            <div class="live-btn">
+
+                <i class="fa-solid fa-shield-halved"></i>
+
+                Live Protection
+
+            </div>
+
+        </nav>
+
+        <!-- ================= HERO SECTION ================= -->
+
+        <section class="hero-section">
+
+            <!-- LEFT -->
+
+            <div class="hero-left">
+
+                <h1>
+
+                    Secure Every Payment,
+
+                    <span>Detect Every Threat.</span>
+
+                </h1>
+
+                <p>
+
+                    AI-powered fraud detection system that analyzes
+                    UPI transactions in real-time and protects users
+                    from suspicious digital payment activities.
+
+                </p>
+
+                <div class="hero-features">
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-brain"></i>
+
+                        <div>
+
+                            <h3>AI Powered</h3>
+
+                            <span>Machine Learning</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-bolt"></i>
+
+                        <div>
+
+                            <h3>Real-Time</h3>
+
+                            <span>Instant Detection</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature-box">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <div>
+
+                            <h3>100% Secure</h3>
+
+                            <span>Protected Payments</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CENTER IMAGE -->
+
+            <div class="hero-image">
+
+                <img src="{{ url_for('static', filename='images/digital_payment_illustration.png') }}">
+
+            </div>
+
+            <!-- RIGHT PAYMENT APPS -->
+
+            <div class="payment-apps">
+
+                <div class="app-card">
+
+                    <img src="{{ url_for('static', filename='images/gpay.png') }}">
+
+                </div>
+
+                <div class="app-card">
+
+                    <img src="{{ url_for('static', filename='images/paytm.png') }}">
+
+                </div>
+
+                <div class="app-card">
+
+                    <img src="{{ url_for('static', filename='images/phonepe.png') }}">
+
+                </div>
+
+                <div class="app-card">
+
+                    <img src="{{ url_for('static', filename='images/bhim.png') }}">
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ================= TRANSACTION SECTION ================= -->
+
+        <section class="dashboard-section">
+
+            <!-- TRANSACTION FORM -->
+
+            <div class="transaction-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <h2>TRANSACTION DETAILS</h2>
+
+                </div>
+
+                <form action="/predict" method="POST">
+
+                    <div class="form-grid">
+
+                        <!-- TYPE -->
+
+                        <div class="input-group">
+
+                            <label>TRANSACTION TYPE</label>
+
+                            <select name="type" required>
+
+                                <option value="">Select Type</option>
+
+                                <option value="TRANSFER">TRANSFER</option>
+
+                                <option value="PAYMENT">PAYMENT</option>
+
+                                <option value="CASH_OUT">CASH_OUT</option>
+
+                                <option value="CASH_IN">CASH_IN</option>
+
+                                <option value="DEBIT">DEBIT</option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- AMOUNT -->
+
+                        <div class="input-group">
+
+                            <label>AMOUNT (₹)</label>
+
+                            <input type="number"
+                                   name="amount"
+                                   placeholder="Enter Amount"
+                                   required>
+
+                        </div>
+
+                        <!-- OLD BALANCE -->
+
+                        <div class="input-group">
+
+                            <label>OLD BALANCE</label>
+
+                            <input type="number"
+                                   name="oldbalanceOrg"
+                                   placeholder="Enter Old Balance"
+                                   required>
+
+                        </div>
+
+                        <!-- NEW BALANCE -->
+
+                        <div class="input-group">
+
+                            <label>NEW BALANCE</label>
+
+                            <input type="number"
+                                   name="newbalanceOrig"
+                                   placeholder="Enter New Balance"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BUTTON -->
+
+                    <button type="submit" class="predict-btn">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+
+                        Predict Fraud
+
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- RESULT CARD -->
+
+            <div class="result-card">
+
+                <div class="card-title">
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <h2>PREDICTION RESULT</h2>
+
+                </div>
+
+                <!-- SAFE -->
+
+                {% if prediction == "No Fraud" %}
+
+                <div class="result-image">
+
+                    <img src="{{ url_for('static', filename='images/safe_transaction_icon.png') }}">
+
+                </div>
+
+                <h1 class="safe-text">
+
+                    SAFE TRANSACTION
+
+                </h1>
+                <div class="result-percentage">
+                
+                    Confidence : {{ confidence }}%
+                    
+                </div>
+
+
+
+                <p>
+
+                    This transaction appears secure
+                    and genuine.
+
+                </p>
+
+                <!-- FRAUD -->
+
+                {% elif prediction == "Fraud" %}
+
+                <div class="result-image">
+
+                    <img src="{{ url_for('static', filename='images/fraud_warning_icon.png') }}">
+
+                </div>
+
+                <h1 class="fraud-text">
+
+                    FRAUD DETECTED
+
+                </h1>
+                <div class="result-percentage">
+                
+                    Risk Score : {{ confidence }}%
+                    
+                </div>
+
+
+                <p>
+
+                    Suspicious transaction detected
+                    by AI system.
+
+                </p>
+
+                <!-- DEFAULT -->
+
+                {% else %}
+
+                <div class="result-image">
+
+                    <img src="{{ url_for('static', filename='images/ai_brain_icon.png') }}">
+
+                </div>
+
+                <h1 class="neutral-text">
+
+                    READY TO ANALYZE
+
+                </h1>
+
+                <p>
+
+                    Enter transaction details to
+                    analyze fraud risk.
+
+                </p>
+
+                        {% endif %}
+
+            </div>
+
+        </section>
+        <!-- ================= INFORMATION SECTION ================= -->
+
+        <section class="info-section">
+
+            <!-- ABOUT -->
+
+            <div class="info-card">
+
+                <div class="info-title">
+
+                    <i class="fa-solid fa-circle-info"></i>
+
+                    <h2>ABOUT</h2>
+
+                </div>
+
+                <p>
+
+                    This AI-powered UPI Fraud Detection System
+                    helps identify suspicious digital payment
+                    transactions using Machine Learning algorithms
+                    and real-time fraud analysis.
+
+                </p>
+
+                <img src="{{ url_for('static', filename='images/ai_fraud_workflow.png') }}">
+
+            </div>
+
+            <!-- HOW IT WORKS -->
+
+            <div class="info-card">
+
+                <div class="info-title">
+
+                    <i class="fa-solid fa-gears"></i>
+
+                    <h2>HOW IT WORKS</h2>
+
+                </div>
+
+                <ul>
+
+                    <li>User enters transaction details</li>
+
+                    <li>System collects payment information</li>
+
+                    <li>AI model analyzes fraud patterns</li>
+
+                    <li>Prediction result generated instantly</li>
+
+                    <li>Fraud or Safe transaction detected</li>
+
+                </ul>
+
+                <img src="{{ url_for('static', filename='images/upi_payment_workflow.png') }}">
+
+            </div>
+
+            <!-- FEATURES -->
+
+            <div class="info-card">
+
+                <div class="info-title">
+
+                    <i class="fa-solid fa-star"></i>
+
+                    <h2>FEATURES</h2>
+
+                </div>
+
+                <ul>
+
+                    <li>Real-time fraud detection</li>
+
+                    <li>AI-powered prediction system</li>
+
+                    <li>Secure transaction monitoring</li>
+
+                    <li>Fast analysis and response</li>
+
+                    <li>Digital payment protection</li>
+
+                </ul>
+
+                <img src="{{ url_for('static', filename='images/security_protection_banner.png') }}">
+
+            </div>
+
+            <!-- STATISTICS -->
+
+            <div class="info-card">
+
+                <div class="info-title">
+
+                    <i class="fa-solid fa-chart-column"></i>
+
+                    <h2>STATISTICS</h2>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-box">
+
+                        <h3>95.8%</h3>
+
+                        <span>Accuracy</span>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h3>1.2M+</h3>
+
+                        <span>Transactions</span>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h3>15K+</h3>
+
+                        <span>Fraud Cases</span>
+
+                    </div>
+
+                    <div class="stat-box">
+
+                        <h3>0.8s</h3>
+
+                        <span>Response Time</span>
+
+                    </div>
+
+                </div>
+
+                <img src="{{ url_for('static', filename='images/analytics_dashboard.png') }}">
+
+                    </div>
+
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+
+        <footer class="footer">
+
+            <div class="footer-left">
+
+                © 2026 UPI Fraud Detection System
+
+            </div>
+
+            <div class="footer-center">
+
+                Secure Payments • Secure Future
+
+            </div>
+
+            <div class="footer-right">
+
+                AI Powered Security
+
+            </div>
+
+        </footer>
+
+    </div>
+
+</body>
+</html>
